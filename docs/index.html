@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>超声波测距仪 · 项目展示</title>
+  <style>
+    :root {
+      --bg: #07171d;
+      --panel: #0d242c;
+      --panel-2: #102d36;
+      --line: rgba(126, 231, 214, .18);
+      --text: #eefbf8;
+      --muted: #a9c6c3;
+      --teal: #65e4d0;
+      --cyan: #72d7ff;
+      --amber: #ffc86b;
+      --red: #ff6b6b;
+      --green: #7cf0a4;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% -8%, rgba(101, 228, 208, .20), transparent 34rem),
+        radial-gradient(circle at 92% 4%, rgba(114, 215, 255, .14), transparent 30rem),
+        linear-gradient(180deg, #061319 0%, #081b22 42%, #061319 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.72;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 17, 23, .76);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 72px 0 42px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--teal);
+      background: rgba(101, 228, 208, .08);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -.04em;
+    }
+    .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(255,255,255,.04);
+    }
+    .btn.primary {
+      color: #05201b;
+      background: linear-gradient(135deg, var(--teal), #9af5e6);
+      border-color: transparent;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+    .hero-photo, .card {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.025));
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .hero-photo img { display: block; width: 100%; height: 460px; object-fit: cover; }
+    .photo-caption { padding: 13px 16px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 26px 0 0;
+    }
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(13, 36, 44, .72);
+    }
+    .stat b { display: block; font-size: 26px; color: var(--teal); line-height: 1.1; }
+    .stat span { display: block; margin-top: 7px; color: var(--muted); font-size: 13px; }
+
+    section { padding: 42px 0; }
+    .section-head { margin-bottom: 24px; }
+    h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 760px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 24px; }
+    .card h3 { margin: 0 0 12px; font-size: 20px; }
+    .card p { color: var(--muted); margin: 0 0 12px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card img { width: 100%; border-radius: 16px; border: 1px solid var(--line); display: block; }
+
+    .formula {
+      margin: 16px 0;
+      padding: 18px;
+      border-left: 3px solid var(--teal);
+      border-radius: 12px;
+      background: rgba(101, 228, 208, .08);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      font-size: 14px;
+    }
+    th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid rgba(126, 231, 214, .12); vertical-align: top; }
+    th { color: var(--teal); background: rgba(101, 228, 208, .08); font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+    td code, p code, li code {
+      color: #c8fff5;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(126, 231, 214, .14);
+      padding: 2px 6px;
+      border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .92em;
+    }
+    .table-card { padding: 0; overflow-x: auto; }
+    .table-card table { min-width: 680px; }
+
+    .led-on { color: var(--green); font-weight: 800; }
+    .led-off { color: var(--amber); font-weight: 800; }
+
+    .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .photo figure { margin: 0; }
+    .photo img { height: 280px; object-fit: cover; }
+    figcaption { padding: 12px 14px; color: var(--muted); font-size: 13px; }
+
+    .steps { counter-reset: step; display: grid; gap: 14px; }
+    .step {
+      position: relative;
+      padding: 20px 22px 20px 64px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(13, 36, 44, .72);
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #05201b;
+      background: var(--teal);
+      font-weight: 900;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); }
+
+    .note {
+      border: 1px solid rgba(255, 200, 107, .28);
+      background: rgba(255, 200, 107, .08);
+      color: #ffe2ad;
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .note b { color: var(--amber); }
+
+    footer {
+      padding: 34px 0 54px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3, .photos { grid-template-columns: 1fr; }
+      .hero-photo img { height: 340px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">ULTRASONIC RANGEFINDER</div>
+      <nav class="nav-links">
+        <a href="#hardware">硬件接线</a>
+        <a href="#measurement">实测数据</a>
+        <a href="#firmware">固件</a>
+        <a href="#reproduce">复现</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Arduino Nano · HC-SR04 · TM1637</div>
+          <h1>把距离变成一眼能读懂的信号</h1>
+          <p class="lead">
+            本组亲手搭建的超声波测距样机：实时输出厘米读数，小于 100 cm 点亮红色提示灯；
+            加入超时、量程保护、中位数滤波和统一取整判断，让边界情况也能稳定说明。
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#firmware">查看固件</a>
+            <a class="btn" href="assets/wiring-diagram.png" target="_blank" rel="noopener">查看接线图</a>
+            <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub 仓库</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>3–400</b><span>有效量程 / cm</span></div>
+            <div class="stat"><b>5 次</b><span>采样取中位数</span></div>
+            <div class="stat"><b>30 ms</b><span>回波超时保护</span></div>
+            <div class="stat"><b>9600</b><span>串口波特率</span></div>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/hero-device.jpg" alt="超声波测距仪样机实拍">
+          <div class="photo-caption">样机实拍：木质支架、HC-SR04、TM1637 数码管、D13 指示灯与电池供电。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>测距原理</h2>
+          <p>超声波发出后遇到障碍物反射，计时器记录往返时间；声音走过的路程是目标距离的两倍。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>往返模型</h3>
+            <div class="formula">d = v × t ÷ 2</div>
+            <p>其中 <code>t</code> 是 Echo 高电平持续时间，<code>v</code> 是空气中的声速。</p>
+            <p>工程上常用近似换算：</p>
+            <div class="formula">distance_cm ≈ echo_us / 58</div>
+          </div>
+          <div class="card">
+            <h3>团队版处理流程</h3>
+            <p>1. Trig 发送至少 10 µs 触发脉冲。</p>
+            <p>2. 等待 Echo 回波，30 ms 无有效回波则返回无效值。</p>
+            <p>3. 只保留 3–400 cm 的样本，连续采样 5 次并取中位数。</p>
+            <p>4. 四舍五入为整数厘米，再统一判断显示与 LED。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hardware">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>硬件接线</h2>
+          <p>团队改进版 v2.0 与初版基线 v1.0 使用同一套接线，只修改程序行为。</p>
+        </div>
+        <div class="card" style="margin-bottom:22px;">
+          <img src="assets/wiring-diagram.png" alt="超声波测距仪接线图">
+        </div>
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr><th>模块</th><th>引脚</th><th>Nano 引脚</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>HC-SR04</td><td>VCC / GND</td><td>5V / GND</td><td>5 V 供电，所有模块共地。</td></tr>
+              <tr><td>HC-SR04</td><td>Trig</td><td>A2 / D16</td><td>10 µs 高脉冲触发一次测距。</td></tr>
+              <tr><td>HC-SR04</td><td>Echo</td><td>A3 / D17</td><td>高电平持续时间对应声波往返时间。</td></tr>
+              <tr><td>TM1637</td><td>CLK</td><td>A4 / D18</td><td><code>SevenSegmentTM1637(clockPin, dioPin)</code> 第 1 个参数。</td></tr>
+              <tr><td>TM1637</td><td>DIO</td><td>A5 / D19</td><td>两线时序数据脚，不是标准 I²C 设备地址用法。</td></tr>
+              <tr><td>红色 LED</td><td>阳极经 220 Ω 接 5V，阴极接 D13</td><td>D13</td><td>低电平点亮；可通过 <code>LED_ACTIVE_LOW</code> 切换。</td></tr>
+              <tr><td>4×AA 电池盒</td><td>正极 / 负极</td><td>VIN / GND</td><td>标称 6 V 进 VIN，经板载稳压为 5 V，不直接灌入 5V 引脚。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="measurement">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>课堂实测记录</h2>
+          <p>固定支架、卷尺零点对齐传感器前端面，挡板与探头轴线垂直；以下为稳定读数摘要。</p>
+        </div>
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr><th>卷尺距离</th><th>组号</th><th>数码管读数</th><th>LED</th><th>现场观察</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>45 cm</td><td>D-01</td><td>45</td><td class="led-on">亮</td><td>近距离正常触发，重复复测稳定。</td></tr>
+              <tr><td>80 cm</td><td>D-02</td><td>80</td><td class="led-on">亮</td><td>移近与拉远过程中阈值内保持亮灯。</td></tr>
+              <tr><td>99 cm</td><td>D-03</td><td>99</td><td class="led-on">亮</td><td>临界内侧取整为 99，未误灭。</td></tr>
+              <tr><td>100 cm</td><td>D-04</td><td>100</td><td class="led-off">灭</td><td>等于 1 米归入灭灯侧，显示与灯态一致。</td></tr>
+              <tr><td>150 cm</td><td>D-05</td><td>150</td><td class="led-off">灭</td><td>远距读数与卷尺一致，红灯可靠熄灭。</td></tr>
+              <tr><td>300 cm</td><td>D-06</td><td>300</td><td class="led-off">灭</td><td>靶面正对时读数稳定；偏斜时回波减弱。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin-top:14px;">
+          注：该记录是课堂环境下的固定靶面复测，不是计量级精度实验；温度、挡板角度、表面材质和传感器个体差异都会影响结果。
+        </p>
+      </div>
+    </section>
+
+    <section id="photos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>样机细节</h2>
+          <p>木质框架、控制板、显示模块、电池盒和走线均由小组装配完成。</p>
+        </div>
+        <div class="photos">
+          <div class="card photo">
+            <img src="assets/photo-side.jpg" alt="样机侧面全貌">
+            <figcaption>侧面全貌：显示底板、木质框架、支撑柱与电池供电结构。</figcaption>
+          </div>
+          <div class="card photo">
+            <img src="assets/photo-nano.jpg" alt="Arduino Nano 主板">
+            <figcaption>Nano 主板：电源灯亮，排针经杜邦线连接，具体引脚以接线表和通断核对为准。</figcaption>
+          </div>
+          <div class="card photo">
+            <img src="assets/photo-wiring.jpg" alt="样机背面走线">
+            <figcaption>背面走线：红黑电源线与蓝绿信号线成束，扎带固定。</figcaption>
+          </div>
+          <div class="card photo">
+            <img src="assets/photo-frame.jpg" alt="木质结构与走线">
+            <figcaption>木质底板、T 形探头支架、显示模块与电池仓的固定关系。</figcaption>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="firmware">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>两版固件对照</h2>
+          <p>团队版保留同一套接线，重点修复初版基线在无回波、越界、毛刺和临界判断上的问题。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>团队改进版 v2.0</h3>
+            <p>主固件，包含超时、量程保护、中位数滤波、四舍五入、统一灯界判断和结构化串口输出。</p>
+            <p><a href="../firmware/UltrasonicRangefinder_Team/UltrasonicRangefinder_Team.ino">查看 UltrasonicRangefinder_Team.ino →</a></p>
+          </div>
+          <div class="card">
+            <h3>初版基线 v1.0</h3>
+            <p>仅 42 行的原始实现，保留 <code>pulseIn</code> 默认阻塞、无量程校验、无滤波和截断取整等问题，用于对照演示。</p>
+            <p><a href="../firmware/UltrasonicRangefinder_Original/UltrasonicRangefinder_Original.ino">查看 UltrasonicRangefinder_Original.ino →</a></p>
+          </div>
+        </div>
+        <div class="card table-card" style="margin-top:22px;">
+          <table>
+            <thead><tr><th>版本</th><th>Flash</th><th>Flash 占比</th><th>全局 RAM</th><th>动态内存余量</th></tr></thead>
+            <tbody>
+              <tr><td>初版基线 v1.0</td><td>5,422 B</td><td>17%</td><td>219 B</td><td>1,829 B</td></tr>
+              <tr><td>团队改进版 v2.0</td><td>6,292 B</td><td>20%</td><td>221 B</td><td>1,827 B</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="reproduce">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>本机复现步骤</h2>
+          <p>使用 Arduino IDE 即可完成编译和烧录；串口监视器用于查看结构化输出。</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>安装 TM1637 库</h3>
+            <p>安装 <code>SevenSegmentTM1637</code>，报告使用版本为 1.1.1；若使用离线库包，通过 Add .ZIP Library 安装。</p>
+          </div>
+          <div class="step">
+            <h3>选择开发板</h3>
+            <p>开发板选择 Arduino Nano，处理器选择 ATmega328P；上传异常时尝试 Old Bootloader。</p>
+          </div>
+          <div class="step">
+            <h3>打开主固件并上传</h3>
+            <p>打开 <code>firmware/UltrasonicRangefinder_Team/UltrasonicRangefinder_Team.ino</code>，选择对应串口后上传。</p>
+          </div>
+          <div class="step">
+            <h3>查看串口与显示</h3>
+            <p>波特率设置为 9600。正常距离输出 <code>DIST_CM=xx</code>，无回波或越界输出 <code>OUT_OF_RANGE</code>。</p>
+          </div>
+        </div>
+        <div class="note" style="margin-top:22px;">
+          <b>隐私说明：</b>
+          本公开展示页不包含课程报告封面中的学号、签字和联系方式；完整报告与 Poster 按课程要求提交至 Canvas 或纸质材料。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      超声波测距仪项目组 · 项目展示页 · 数据与源码以本仓库文件为准
+    </div>
+  </footer>
+</body>
+</html>
